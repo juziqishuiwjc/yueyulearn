@@ -1,0 +1,13 @@
+services:
+  yueyuzhan:
+    build: .
+    container_name: yueyuzhan
+    restart: unless-stopped
+    ports:
+      - "3001:3000"
+    environment:
+      - DATABASE_URL=file:/app/data/dev.db
+      - NODE_ENV=production
+    volumes:
+      # 持久化数据目录（包含数据库）
+      - ./data:/app/data
